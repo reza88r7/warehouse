@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>مدیریت موجودی کالا</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma,sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+135deg,
+#4338ca,
+#7c3aed
+);
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+
+max-width:1500px;
+margin:auto;
+
+background:white;
+
+border-radius:25px;
+
+padding:25px;
+
+box-shadow:
+0 15px 40px
+rgba(0,0,0,.15);
+
+}
+
+h1{
+
+text-align:center;
+
+margin-bottom:25px;
+
+color:#222;
+
+font-size:36px;
+
+}
+
+.upload-section{
+
+background:#f8fafc;
+
+padding:15px;
+
+border-radius:15px;
+
+margin-bottom:20px;
+
+border:2px dashed #6366f1;
+
+}
+
+#fileInput{
+
+width:100%;
+
+padding:12px;
+
+}
+
+.toolbar{
+
+display:flex;
+
+gap:10px;
+
+align-items:center;
+
+flex-wrap:wrap;
+
+margin-bottom:20px;
+
+}
+
+#search{
+
+flex:1;
+
+min-width:250px;
+
+padding:12px;
+
+border:1px solid #ddd;
+
+border-radius:12px;
+
+font-size:15px;
+
+}
+
+#typeFilter{
+
+padding:12px;
+
+border:1px solid #ddd;
+
+border-radius:12px;
+
+min-width:180px;
+
+}
+
+.filter-buttons{
+
+display:flex;
+
+gap:8px;
+
+flex-wrap:wrap;
+
+}
+
+.filter-buttons button{
+
+padding:10px 15px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+background:#e5e7eb;
+
+}
+
+.filter-buttons button.active{
+
+background:#4338ca;
+
+color:white;
+
+}
+
+.stats{
+
+display:grid;
+
+grid-template-columns:
+repeat(6,1fr);
+
+gap:15px;
+
+margin-bottom:20px;
+
+}
+
+.card{
+
+padding:18px;
+
+border-radius:15px;
+
+text-align:center;
+
+font-weight:bold;
+
+}
+
+.card span{
+
+display:block;
+
+margin-top:8px;
+
+font-size:24px;
+
+}
+
+.total{
+background:#dbeafe;
+}
+
+.complete-card{
+background:#dcfce7;
+}
+
+.warning-card{
+background:#fef9c3;
+}
+
+.missing-card{
+background:#fee2e2;
+}
+
+.need-card{
+background:#ede9fe;
+}
+
+.have-card{
+background:#cffafe;
+}
+
+.progress-box{
+
+margin-bottom:20px;
+
+}
+
+.progress{
+
+height:28px;
+
+background:#eee;
+
+border-radius:30px;
+
+overflow:hidden;
+
+}
+
+.progress-bar{
+
+height:100%;
+
+width:0;
+
+background:
+linear-gradient(
+90deg,
+#22c55e,
+#16a34a
+);
+
+transition:.3s;
+
+}
+
+.table-wrap{
+
+overflow-x:auto;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+thead th{
+
+background:#4338ca;
+
+color:white;
+
+padding:14px;
+
+white-space:nowrap;
+
+}
+
+tbody td{
+
+padding:12px;
+
+border-bottom:1px solid #eee;
+
+text-align:center;
+
+}
+
+.complete{
+background:#ecfdf5;
+}
+
+.warning{
+background:#fef9c3;
+}
+
+.incomplete{
+background:#fee2e2;
+}
+
+.qty-box{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:5px;
+
+flex-wrap:wrap;
+
+}
+
+.qty-btn{
+
+width:32px;
+
+height:32px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+background:#e5e7eb;
+
+}
+
+.fill-btn{
+
+padding:6px 10px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+background:#22c55e;
+
+color:white;
+
+font-weight:bold;
+
+}
+
+.bottom-buttons{
+
+margin-top:20px;
+
+display:grid;
+
+grid-template-columns:
+repeat(4,1fr);
+
+gap:12px;
+
+}
+
+.bottom-buttons button{
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.download-btn{
+background:#22c55e;
+color:white;
+}
+
+.print-btn{
+background:#3b82f6;
+color:white;
+}
+
+.clear-btn{
+background:#ef4444;
+color:white;
+}
+
+.complete-all-btn{
+background:#9333ea;
+color:white;
+}
+@media(max-width:1200px){
+
+.stats{
+grid-template-columns:repeat(3,1fr);
+}
+
+}
+
+@media(max-width:800px){
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.bottom-buttons{
+grid-template-columns:1fr;
+}
+
+.toolbar{
+flex-direction:column;
+align-items:stretch;
+}
+
+}
+
+@media(max-width:500px){
+
+.stats{
+grid-template-columns:1fr;
+}
+
+}
+
+@media print{
+
+body *{
+visibility:hidden;
+}
+
+.table-wrap,
+.table-wrap *{
+visibility:visible;
+}
+
+.table-wrap{
+position:absolute;
+top:0;
+right:0;
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+📦 مدیریت موجودی کالا
+</h1>
+
+<div class="upload-section">
+
+<input
+type="file"
+id="fileInput"
+accept=".txt,.csv"
+multiple>
+
+</div>
+
+<div class="toolbar">
+
+<input
+type="text"
+id="search"
+placeholder="جستجو در کالاها...">
+
+<select id="typeFilter">
+
+<option value="all">
+همه نوع‌ها
+</option>
+
+</select>
+
+<div class="filter-buttons">
+
+<button
+class="active"
+onclick="setFilter('all',this)">
+همه
+</button>
+
+<button
+onclick="setFilter('complete',this)">
+کامل
+</button>
+
+<button
+onclick="setFilter('incomplete',this)">
+ناقص
+</button>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="card total">
+کل کالاها
+<span id="totalItems">0</span>
+</div>
+
+<div class="card complete-card">
+کامل
+<span id="completeItems">0</span>
+</div>
+
+<div class="card warning-card">
+کمبود کم
+<span id="warningItems">0</span>
+</div>
+
+<div class="card missing-card">
+ناقص
+<span id="missingItems">0</span>
+</div>
+
+<div class="card need-card">
+جمع نیاز
+<span id="needTotal">0</span>
+</div>
+
+<div class="card have-card">
+جمع موجود
+<span id="haveTotal">0</span>
+</div>
+
+</div>
+
+<div class="progress-box">
+
+<div class="progress">
+
+<div
+class="progress-bar"
+id="progressBar">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ردیف</th>
+
+<th>نوع</th>
+
+<th>نام کالا</th>
+
+<th>نیاز</th>
+
+<th>موجود</th>
+
+<th>کسری</th>
+
+<th>وضعیت</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="bottom-buttons">
+
+<button
+class="download-btn"
+onclick="downloadExcel()">
+
+⬇ دانلود Excel
+
+</button>
+
+<button
+class="print-btn"
+onclick="window.print()">
+
+🖨 چاپ
+
+</button>
+
+<button
+class="complete-all-btn"
+onclick="completeAll()">
+
+✓ تکمیل همه
+
+</button>
+
+<button
+class="clear-btn"
+onclick="clearData()">
+
+🗑 حذف اطلاعات
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let items =
+JSON.parse(
+localStorage.getItem(
+"inventoryChecker"
+)
+) || [];
+
+let currentFilter = "all";
+
+const tableBody =
+document.getElementById(
+"tableBody"
+);
+
+const searchInput =
+document.getElementById(
+"search"
+);
+
+const fileInput =
+document.getElementById(
+"fileInput"
+);
+
+const typeFilter =
+document.getElementById(
+"typeFilter"
+);
+
+fileInput.addEventListener(
+"change",
+loadFiles
+);
+
+searchInput.addEventListener(
+"input",
+render
+);
+
+typeFilter.addEventListener(
+"change",
+render
+);
+
+function loadFiles(e){
+
+const files =
+Array.from(
+e.target.files
+);
+
+if(files.length===0)
+return;
+
+const oldData =
+JSON.parse(
+localStorage.getItem(
+"inventoryChecker"
+)
+) || [];
+
+if(!Array.isArray(items)){
+    items = [];
+}
+
+let loaded = 0;
+
+files.forEach(file=>{
+
+const reader =
+new FileReader();
+
+reader.onload =
+function(event){
+
+parseData(
+event.target.result,
+oldData
+);
+
+loaded++;
+
+if(
+loaded === files.length
+){
+
+updateTypeFilter();
+
+save();
+
+render();
+
+}
+
+};
+
+reader.readAsText(
+file,
+"UTF-8"
+);
+
+});
+
+}
+function parseData(text,oldData){
+
+const lines =
+text.trim().split(/\r?\n/);
+
+if(lines.length < 2){
+return;
+}
+
+for(let i=1;i<lines.length;i++){
+
+let line =
+lines[i].trim();
+
+if(!line) continue;
+
+let cols;
+
+if(line.includes("|")){
+cols = line.split("|");
+}
+else if(line.includes(";")){
+cols = line.split(";");
+}
+else{
+cols = line.split(",");
+}
+
+cols =
+cols.map(x=>x.trim());
+
+let type = "";
+let name = "";
+let need = 0;
+
+if(cols.length >= 4){
+
+type = cols[1];
+name = cols[2];
+need =
+parseInt(cols[3]) || 0;
+
+}
+else if(cols.length >= 3){
+
+type = cols[0];
+name = cols[1];
+need =
+parseInt(cols[2]) || 0;
+
+}
+else{
+continue;
+}
+
+const exists =
+items.find(x=>
+x.type===type &&
+x.name===name
+);
+
+if(exists){
+
+exists.need += need;
+continue;
+
+}
+
+const saved =
+oldData.find(x=>
+x.type===type &&
+x.name===name
+);
+
+items.push({
+
+type,
+name,
+need,
+
+have:
+saved
+? saved.have
+: 0
+
+});
+
+}
+
+}
+
+function updateTypeFilter(){
+
+const types =
+[
+...new Set(
+items.map(x=>x.type)
+)
+];
+
+typeFilter.innerHTML =
+`
+<option value="all">
+همه نوع‌ها
+</option>
+`;
+
+types.forEach(type=>{
+
+typeFilter.innerHTML +=
+
+`
+<option value="${type}">
+${type}
+</option>
+`;
+
+});
+
+}
+
+function setFilter(type,btn){
+
+currentFilter = type;
+
+document
+.querySelectorAll(
+".filter-buttons button"
+)
+.forEach(b=>
+b.classList.remove(
+"active"
+)
+);
+
+btn.classList.add(
+"active"
+);
+
+render();
+
+}
+
+function changeQty(index,amount){
+
+items[index].have += amount;
+
+if(items[index].have < 0){
+
+items[index].have = 0;
+
+}
+
+save();
+
+render();
+
+}
+
+function fillNeed(index){
+
+items[index].have =
+items[index].need;
+
+save();
+
+render();
+
+}
+
+function completeAll(){
+
+if(
+!confirm(
+"همه کالاها کامل شوند؟"
+)
+){
+return;
+}
+
+items.forEach(item=>{
+
+item.have =
+item.need;
+
+});
+
+save();
+
+render();
+
+}
+
+function save(){
+
+localStorage.setItem(
+"inventoryChecker",
+JSON.stringify(items)
+);
+
+}
+function render(){
+
+const search =
+searchInput.value
+.toLowerCase();
+
+const selectedType =
+typeFilter.value;
+
+tableBody.innerHTML = "";
+
+let complete = 0;
+let warning = 0;
+let missing = 0;
+
+let needTotal = 0;
+let haveTotal = 0;
+
+items.forEach((item,index)=>{
+
+const diff =
+Math.max(
+0,
+item.need-item.have
+);
+
+needTotal += item.need;
+haveTotal += item.have;
+
+const isComplete =
+diff === 0;
+
+if(
+search &&
+!item.name.toLowerCase().includes(search) &&
+!item.type.toLowerCase().includes(search)
+){
+return;
+}
+
+if(
+selectedType !== "all" &&
+item.type !== selectedType
+){
+return;
+}
+
+if(
+currentFilter==="complete" &&
+!isComplete
+){
+return;
+}
+
+if(
+currentFilter==="incomplete" &&
+isComplete
+){
+return;
+}
+
+let rowClass="";
+let status="";
+
+if(diff===0){
+
+rowClass="complete";
+status="✅ کامل";
+complete++;
+
+}
+else if(diff<=2){
+
+rowClass="warning";
+status="🟨 کمبود کم";
+warning++;
+
+}
+else{
+
+rowClass="incomplete";
+status="❌ ناقص";
+missing++;
+
+}
+
+tableBody.innerHTML += `
+
+<tr class="${rowClass}">
+
+<td>${index+1}</td>
+
+<td>${item.type}</td>
+
+<td>${item.name}</td>
+
+<td>${item.need}</td>
+
+<td>
+
+<div class="qty-box">
+
+<button
+class="qty-btn"
+onclick="changeQty(${index},-1)">
+➖
+</button>
+
+<b>${item.have}</b>
+
+<button
+class="qty-btn"
+onclick="changeQty(${index},1)">
+➕
+</button>
+
+<button
+class="fill-btn"
+onclick="fillNeed(${index})">
+✓
+</button>
+
+</div>
+
+</td>
+
+<td>${diff}</td>
+
+<td>${status}</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById(
+"totalItems"
+).textContent =
+items.length;
+
+document.getElementById(
+"completeItems"
+).textContent =
+complete;
+
+document.getElementById(
+"warningItems"
+).textContent =
+warning;
+
+document.getElementById(
+"missingItems"
+).textContent =
+missing;
+
+document.getElementById(
+"needTotal"
+).textContent =
+needTotal;
+
+document.getElementById(
+"haveTotal"
+).textContent =
+haveTotal;
+
+updateProgress();
+
+}
+
+function updateProgress(){
+
+if(items.length===0){
+
+document
+.getElementById(
+"progressBar"
+)
+.style.width="0%";
+
+return;
+}
+
+let done = 0;
+
+items.forEach(item=>{
+
+if(item.have >= item.need){
+done++;
+}
+
+});
+
+const percent =
+Math.round(
+(done/items.length)*100
+);
+
+document
+.getElementById(
+"progressBar"
+)
+.style.width =
+percent + "%";
+
+}
+
+function clearData(){
+
+if(
+confirm(
+"همه اطلاعات حذف شوند؟"
+)
+){
+
+items = [];
+
+localStorage.removeItem(
+"inventoryChecker"
+);
+
+updateTypeFilter();
+
+render();
+
+}
+
+}
+
+function downloadExcel(){
+
+let csv =
+"\uFEFFردیف,نوع,نام کالا,نیاز,موجود,کسری,وضعیت\n";
+
+items.forEach((item,index)=>{
+
+const diff =
+Math.max(
+0,
+item.need-item.have
+);
+
+const status =
+diff===0
+? "کامل"
+: diff<=2
+? "کمبود کم"
+: "ناقص";
+
+csv +=
+`${index+1},${item.type},${item.name},${item.need},${item.have},${diff},${status}\n`;
+
+});
+
+const blob =
+new Blob(
+[csv],
+{
+type:"text/csv;charset=utf-8;"
+}
+);
+
+const link =
+document.createElement("a");
+
+link.href =
+URL.createObjectURL(blob);
+
+const date =
+new Date()
+.toISOString()
+.slice(0,10);
+
+link.download =
+`inventory-${date}.csv`;
+
+link.click();
+
+}
+
+updateTypeFilter();
+
+render();
+
+</script>
+
+</body>
+</html>
